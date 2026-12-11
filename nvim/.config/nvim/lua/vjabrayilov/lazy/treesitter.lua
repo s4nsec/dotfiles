@@ -6,7 +6,7 @@ return {
     config = function()
         require("nvim-treesitter.configs").setup({
             ensure_installed = {
-                "bash", "c", "javascript", "jsdoc", "latex", "lua", "markdown",
+                "bash", "bibtex", "c", "javascript", "jsdoc", "latex", "lua", "markdown",
                 "markdown_inline", "python", "rust", "templ", "typescript", "vimdoc",
             },
             highlight = { enable = true },

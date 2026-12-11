@@ -8,6 +8,9 @@ return {
                 -- ruff_format does not sort imports; organize_imports runs first for that.
                 python = { "ruff_organize_imports", "ruff_format" },
                 markdown = { "prettier" },
+                tex = { "tex-fmt" },
+                plaintex = { "tex-fmt" },
+                bib = { "tex-fmt" },
             },
             format_on_save = {
                 timeout_ms = 2000,

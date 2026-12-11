@@ -70,10 +70,15 @@ return {
                         args = { "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
                         onSave = true,
                     },
+                    forwardSearch = {
+                        executable = "/Applications/Skim.app/Contents/SharedSupport/displayline",
+                        args = { "-g", "%l", "%p", "%f" },
+                    },
                     chktex = {
                         onOpenAndSave = true,
                         onEdit = false,
                     },
+                    latexFormatter = "tex-fmt",
                 },
             },
         })

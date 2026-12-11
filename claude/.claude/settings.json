@@ -1,5 +1,8 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(codex exec --approve-for-me:*)"
+    ],
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
@@ -14,6 +17,8 @@
     "codex@openai-codex": true,
     "i-have-adhd@i-have-adhd": true,
     "fp-check@skills-dir": false
+    "claude-notifications-go@claude-notifications-go": true,
+    "vercel@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -26,6 +31,12 @@
       "source": {
         "source": "github",
         "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "claude-notifications-go": {
+      "source": {
+        "source": "github",
+        "repo": "777genius/agent-notifications"
       }
     }
   },
@@ -44,5 +55,33 @@
   "editorMode": "vim",
   "preferredNotifChannel": "ghostty",
   "switchModelsOnFlag": false,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: unknown — repo has no remotes and origin/HEAD is unset",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (local working directory at /Users/mirnijatjabbarli/pipeline-red-teaming) — no remotes configured, no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: The git repository at /Users/mirnijatjabbarli/pipeline-red-teaming (no remotes currently configured; repo is empty with 0 tracked files)",
+      "**Org-specific CLIs**: None configured"
+    ]
+  },
   "voiceEnabled": true
 }

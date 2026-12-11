@@ -3,6 +3,7 @@ local prose_filetypes = {
     "gitcommit",
     "latex",
     "mail",
+    "plaintex",
     "rst",
     "tex",
     "text",
@@ -14,7 +15,7 @@ return {
     init = function()
         vim.g["pencil#textwidth"] = 80
         vim.g["pencil#wrapModeDefault"] = "hard"
-        vim.g["pencil#autoformat"] = 1
+        vim.g["pencil#autoformat"] = 0
     end,
     config = function()
         vim.api.nvim_create_autocmd("FileType", {
@@ -24,9 +25,10 @@ return {
                 vim.fn["pencil#init"]({
                     wrap = "hard",
                     textwidth = 80,
-                    autoformat = 1,
+                    autoformat = 0,
                 })
                 vim.opt_local.textwidth = 80
+                vim.opt_local.colorcolumn = "80"
                 vim.opt_local.formatoptions:remove("l")
             end,
         })
@@ -38,6 +40,15 @@ return {
             pattern = "markdown",
             callback = function()
                 vim.fn["pencil#init"]({ wrap = "soft" })
+            end,
+        })
+
+        vim.api.nvim_create_autocmd("FileType", {
+            group = "prose_wrapping",
+            pattern = { "tex", "plaintex", "latex" },
+            callback = function()
+                vim.opt_local.spell = true
+                vim.opt_local.spelllang = { "en_gb", "en_us" }
             end,
         })
     end,
