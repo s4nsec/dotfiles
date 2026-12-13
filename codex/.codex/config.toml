@@ -1,4 +1,4 @@
-model = "gpt-6.1-sol"
+model = "gpt-6.2-astra"
 model_reasoning_effort = "high"
 plan_mode_reasoning_effort = "high"
 approvals_reviewer = "auto_review"
@@ -33,19 +33,47 @@ trust_level = "trusted"
 [projects."/Users/mirnijatjabbarli/shellhacks-flashplanner"]
 trust_level = "trusted"
 
+[projects."/Users/sanan.hasanov/SyzbotCoverage"]
+trust_level = "trusted"
+
+[projects."/Users/sanan.hasanov/knighthacks_2026/KnightHacks2026"]
+trust_level = "trusted"
+
+[projects."/Users/sanan.hasanov/knighthacks_2026/lenny_roast"]
+trust_level = "trusted"
+
+[projects."/opt/syzkaller"]
+trust_level = "trusted"
+
+[projects."/Users/sanan.hasanov/kmax"]
+trust_level = "trusted"
+
+[projects."/opt/syzbot-ci"]
+trust_level = "trusted"
+
+[projects."/Users/sanan.hasanov/stuff/KLAUSPlusPlus"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 
-[tui.model_availability_nux]
-gpt-6-astra = 4
+  [tui.model_availability_nux]
+  gpt-6-astra = 4
+  "gpt-6.1-sol" = 4
 
 [features]
+hooks = true
 voice_transcription = true
-
-[hooks.state]
 
 [hooks.state."codex-voice-notify@openai-curated-remote:hooks/hooks.json:stop:0:0"]
 trusted_hash = "sha256:44c3bc574ab0f61fcf1228a54af454e59a04a3445e60c91c1797e1184a122678"
 
 [notice.model_migrations]
 "gpt-5.6-sol" = "gpt-6-sol"
+
+[mcp_servers.Neon]
+type = "http"
+url = "https://mcp.neon.tech/mcp"
+
+  [mcp_servers.Neon.http_headers]
+  Authorization = "Bearer napi_c8zgsr0ebxed09hviu8sf623v0zzjnu6syapsxz027gwd0si5tdg4ks73y6o2rhu"
