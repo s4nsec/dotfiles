@@ -13,12 +13,17 @@ return {
                 plaintex = { "tex-fmt" },
                 bib = { "tex-fmt" },
             },
-            format_on_save = {
-                timeout_ms = 2000,
-                -- "never", not "fallback": fallback would also LSP-format every
-                -- filetype absent from formatters_by_ft (go, lua, c, ...).
-                lsp_format = "never",
-            },
+            format_on_save = function(bufnr)
+                if vim.bo[bufnr].filetype == "markdown" and vim.api.nvim_buf_line_count(bufnr) > 2000 then
+                    return
+                end
+                return {
+                    timeout_ms = 2000,
+                    -- "never", not "fallback": fallback would also LSP-format every
+                    -- filetype absent from formatters_by_ft (go, lua, c, ...).
+                    lsp_format = "never",
+                }
+            end,
         })
     end
 }

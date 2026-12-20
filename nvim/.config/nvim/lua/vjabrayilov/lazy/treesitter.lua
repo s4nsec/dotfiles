@@ -21,6 +21,15 @@ return {
                     return
                 end
 
+                -- Large markdown files accumulate thousands of markdown_inline/code-fence
+                -- injections that re-parse on every edit. Fall back to regex syntax; use
+                -- <leader>um to enable Treesitter + render-markdown on demand.
+                if lang == "markdown" and vim.api.nvim_buf_line_count(args.buf) > 2000 then
+                    pcall(vim.treesitter.stop, args.buf)
+                    vim.bo[args.buf].syntax = "markdown"
+                    return
+                end
+
                 if pcall(vim.treesitter.start, args.buf, lang) then
                     if vim.treesitter.query.get(lang, "indents") then
                         vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"

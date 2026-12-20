@@ -13,7 +13,7 @@ return {
             enabled = true,
             timeout = 3000,
         },
-        quickfile = { enabled = true },
+        quickfile = { enabled = true, exclude = { "latex", "markdown" } },
         scope = { enabled = true },
         scroll = { enabled = true },
         statuscolumn = { enabled = true },

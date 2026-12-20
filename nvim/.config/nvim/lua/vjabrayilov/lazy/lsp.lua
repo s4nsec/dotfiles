@@ -48,6 +48,7 @@ return {
         })
 
         vim.lsp.config("ltex_plus", {
+            filetypes = { "tex", "plaintex", "bib" },
             settings = {
                 ltex = {
                     language = "en-GB",

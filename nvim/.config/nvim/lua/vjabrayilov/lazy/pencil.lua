@@ -39,7 +39,8 @@ return {
             group = "prose_wrapping",
             pattern = "markdown",
             callback = function()
-                vim.fn["pencil#init"]({ wrap = "soft" })
+                -- Let render-markdown.nvim manage conceallevel instead of vim-pencil's default (3).
+                vim.fn["pencil#init"]({ wrap = "soft", conceallevel = 0 })
             end,
         })
 
