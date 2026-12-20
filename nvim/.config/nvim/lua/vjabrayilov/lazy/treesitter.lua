@@ -9,7 +9,7 @@ return {
 
         local parsers = {
             "bash", "bibtex", "c", "javascript", "jsdoc", "latex", "lua", "markdown",
-            "markdown_inline", "python", "rust", "templ", "typescript", "vimdoc",
+            "markdown_inline", "python", "rust", "templ", "toml", "typescript", "vimdoc",
         }
         ts.install(parsers)
 

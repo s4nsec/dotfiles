@@ -90,6 +90,7 @@ return {
                 "pyright",
                 "gopls",
                 "rust_analyzer",
+                "taplo",
                 "clangd",
                 "marksman",
                 "texlab",
