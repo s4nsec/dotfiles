@@ -1,5 +1,7 @@
 return {
     "lukas-reineke/indent-blankline.nvim",
+    -- Replaced by snacks.indent (configured in snacks.lua with <leader>ug toggle).
+    enabled = false,
     main = "ibl",
     opts = {},
     -- config = function()

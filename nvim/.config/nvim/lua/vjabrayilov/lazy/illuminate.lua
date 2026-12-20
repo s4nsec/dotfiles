@@ -1,5 +1,7 @@
 return {
     "RRethy/vim-illuminate",
+    -- Replaced by snacks.words (configured in snacks.lua with ]]/[[ keymaps).
+    enabled = false,
     config = function()
         -- default configuration
         require('illuminate').configure({
