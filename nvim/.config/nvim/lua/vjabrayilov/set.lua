@@ -27,7 +27,7 @@ vim.opt.diffopt:append('indent-heuristic')
 
 vim.opt.colorcolumn = "80"
 vim.opt.textwidth = 80
-vim.api.nvim_create_autocmd('Filetype', { pattern = 'rust', command = 'set colorcolumn=100' })
+vim.api.nvim_create_autocmd('Filetype', { pattern = 'rust', command = 'setlocal colorcolumn=100' })
 
 vim.opt.listchars = 'tab:^ ,nbsp:¬,extends:»,precedes:«,trail:•'
 
@@ -45,5 +45,5 @@ vim.opt.termguicolors = true
 vim.opt.scrolloff = 2
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
-vim.opt.updatetime = 50
+vim.opt.updatetime = 250
 vim.g.tex_flavor = 'latex'

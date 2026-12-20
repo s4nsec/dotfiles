@@ -21,6 +21,19 @@ return {
         },
     },
     config = function(_, opts)
-        require("litee.calltree").setup(opts)
+        -- litee-calltree.nvim still wraps its call-hierarchy handlers in the
+        -- deprecated vim.lsp.with(handler, {}). Temporarily shim it during setup
+        -- so LspAttach does not emit a deprecation warning in Neovim 0.12+.
+        local orig_with = vim.lsp.with
+        vim.lsp.with = function(handler, override_config)
+            return function(err, result, ctx, config)
+                return handler(err, result, ctx, vim.tbl_deep_extend("force", config or {}, override_config or {}))
+            end
+        end
+        local ok, err = pcall(require("litee.calltree").setup, opts)
+        vim.lsp.with = orig_with
+        if not ok then
+            error(err)
+        end
     end,
 }
