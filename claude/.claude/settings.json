@@ -30,7 +30,7 @@
   "enabledPlugins": {
     "codex@openai-codex": true,
     "i-have-adhd@i-have-adhd": true,
-    "fp-check@skills-dir": false
+    "fp-check@skills-dir": false,
     "claude-notifications-go@claude-notifications-go": true,
     "vercel@claude-plugins-official": true
     "brag@brag": true
@@ -61,7 +61,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",
