@@ -74,6 +74,7 @@
       "effortLevel": "xhigh"
     }
   },
+  "cleanupPeriodDays": 90,
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
